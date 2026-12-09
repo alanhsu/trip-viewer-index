@@ -24,9 +24,11 @@ Other files in `Trips/` are ignored.
 
 - The apps read `Trips/` on the `main` branch of this repo. It must stay **public**: the apps
   don't sign in.
-- They sync when they start, and when you tap **Sync** in the trip list.
-- A trip is downloaded only when its file changed since the last sync (for a bare `.json` trip,
-  changing just an image in `Trips/images/` doesn't count). To update a trip, replace its file
-  and push; keep the same `id` so it replaces the old copy.
+- They check `Trips/` when they start and when you tap **Sync** in the trip list, but don't
+  download anything on their own. New trips are listed under "In trip-viewer-index": touch and
+  hold one and choose **Download**.
+- When a file changes here, the trip on the phone shows "Update available"; touch and hold it and
+  choose **Download update** (for a bare `.json` trip, changing just an image in `Trips/images/`
+  doesn't count). Keep the same `id` so the update replaces the old copy.
 - Removing a file here doesn't remove the trip from phones; delete it in the app.
-- A trip deleted in the app stays deleted until its file changes here or you tap **Sync**.
+- A trip deleted in the app is listed again under "In trip-viewer-index", ready to download.
