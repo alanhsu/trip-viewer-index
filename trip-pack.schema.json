@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alanhsu/trip-viewer-index/trip-pack.schema.json",
+  "title": "Trip pack trip.json (v1)",
+  "description": "trip.json at the root of a Trip Viewer trip pack zip. See contract.md.",
+  "type": "object",
+  "required": ["format", "version", "title", "places"],
+  "properties": {
+    "format": { "const": "trip-pack" },
+    "version": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64,
+      "description": "Stable slug. Re-importing a pack with the same id replaces the trip."
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "kicker": { "type": "string" },
+    "description": { "type": "string" },
+    "compiledAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "regions": {
+      "type": "array",
+      "description": "Region sections and chips, in display order.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "localName": { "type": "string" }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "description": "Type chips, in display order.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "region": { "type": "string" },
+          "category": { "type": "string" },
+          "area": { "type": "string" },
+          "description": { "type": "string" },
+          "address": { "type": "string" },
+          "note": { "type": "string" },
+          "mapsUrl": { "type": "string", "pattern": "^https?://" },
+          "image": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._/-]+\\.(jpe?g|png|webp)$",
+            "description": "Path inside the zip, relative to trip.json, e.g. images/acacia.jpg."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["url"],
+              "properties": {
+                "url": { "type": "string", "pattern": "^https?://" },
+                "label": { "type": "string" }
+              }
+            }
+          },
+          "hours": { "$ref": "#/$defs/hours" }
+        }
+      }
+    },
+    "footer": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "period": {
+      "type": "string",
+      "pattern": "^([01]?\\d|2[0-3]):[0-5]\\d-(([01]?\\d|2[0-3]):[0-5]\\d|24:00)$",
+      "description": "HH:MM-HH:MM, 24-hour local time. A closing time at or before the opening time runs past midnight; 00:00-24:00 is open all day."
+    },
+    "day": {
+      "description": "Opening periods for one day. [] or \"closed\" means closed.",
+      "oneOf": [
+        { "type": "array", "items": { "$ref": "#/$defs/period" } },
+        { "$ref": "#/$defs/period" },
+        { "const": "closed" }
+      ]
+    },
+    "hours": {
+      "type": "object",
+      "description": "Weekly opening hours. Omit unknown days; daily applies to every day not listed.",
+      "properties": {
+        "daily": { "$ref": "#/$defs/day" },
+        "mon": { "$ref": "#/$defs/day" },
+        "tue": { "$ref": "#/$defs/day" },
+        "wed": { "$ref": "#/$defs/day" },
+        "thu": { "$ref": "#/$defs/day" },
+        "fri": { "$ref": "#/$defs/day" },
+        "sat": { "$ref": "#/$defs/day" },
+        "sun": { "$ref": "#/$defs/day" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

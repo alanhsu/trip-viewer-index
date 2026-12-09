@@ -15,7 +15,8 @@ Trips/
 ```
 
 Each `.json` file is a `trip.json` that follows the
-[trip pack contract](https://github.com/alanhsu/trip-viewer-android/blob/main/docs/trip-pack-contract.md).
+trip pack contract in [`contract.md`](contract.md) (the same rules as a JSON Schema are in
+[`trip-pack.schema.json`](trip-pack.schema.json)).
 Other files in `Trips/` are ignored.
 
 ## How the apps sync
