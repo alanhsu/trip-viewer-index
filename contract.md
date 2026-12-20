@@ -84,6 +84,8 @@ Suggested category ids: `restaurant`, `ramen`, `cafe`, `dessert`, `bar`, `shop`,
 | `image` | string | recommended | Path of the thumbnail **inside the zip**, relative to `trip.json`, e.g. `"images/acacia.jpg"`. Never a web URL. |
 | `sources` | array of [Source](#25-source) | recommended | The saved posts this place came from. |
 | `hours` | [Hours](#26-hours) | recommended | Weekly opening hours. Drives the **Open** filter and the **Late night** type. Leave out if unknown. |
+| `lat` | number | no | Latitude in decimal degrees (WGS84), e.g. `35.690763`. The place's pin location, for map display. Only together with `lng`; leave both out rather than guessing (e.g. branch not stated). |
+| `lng` | number | no | Longitude in decimal degrees (WGS84), e.g. `139.700404`. See `lat`. |
 
 ### 2.5 Source
 
@@ -205,7 +207,9 @@ Paste this (together with this file, or the schema) when asking for a trip:
 > - Each place: `id` (slug, unique), `name`, `region` (a regions id), `category` (a categories id),
 >   `area`, `description`, `address`, `note`, `mapsUrl` (Google Maps search link), `image`
 >   (path inside the zip, e.g. `images/<id>.jpg`), `sources` (`[{label, url}]` linking each saved
->   post; first label "Saved post", extras "Also saved here"), and `hours`.
+>   post; first label "Saved post", extras "Also saved here"), `hours`, and `lat`/`lng` (the
+>   place's pin coordinates in decimal degrees, looked up from its Google Maps listing; leave both
+>   out if you can't pin down the exact place, e.g. the branch isn't stated).
 > - `hours` is the place's weekly opening hours: an object with keys `mon` `tue` `wed` `thu` `fri`
 >   `sat` `sun` (and optionally `daily` for every day not listed), each a list of `"HH:MM-HH:MM"`
 >   periods in 24-hour local time, e.g. `{"daily": ["11:30-14:30", "17:00-23:00"], "tue": "closed"}`.

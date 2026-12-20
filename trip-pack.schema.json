@@ -48,6 +48,7 @@
       "items": {
         "type": "object",
         "required": ["name"],
+        "dependentRequired": { "lat": ["lng"], "lng": ["lat"] },
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
           "name": { "type": "string", "minLength": 1 },
@@ -74,7 +75,19 @@
               }
             }
           },
-          "hours": { "$ref": "#/$defs/hours" }
+          "hours": { "$ref": "#/$defs/hours" },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Latitude in decimal degrees (WGS84), e.g. 35.690763. Pin location of the place; omit if unknown. Must appear together with lng."
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Longitude in decimal degrees (WGS84), e.g. 139.700404. Pin location of the place; omit if unknown. Must appear together with lat."
+          }
         }
       }
     },
